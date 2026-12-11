@@ -121,6 +121,12 @@ test('the owner is told when the assistant or WhatsApp fails', async () => {
   assert.match(b.own.at(-1).text, /24 horas/)
 })
 
+test('what the owner writes outside a chat reaches nobody, and they are told', async () => {
+  const { bridge, own, sent } = setup()
+  await bridge.fromOwner({ id: 'o1', text: 'hola', file: null, re: null, chat: null })
+  assert.equal(sent.length, 0); assert.match(own[0].text, /no le llegó a nadie/); assert.equal(own[0].chat, undefined)
+})
+
 test('the daily limit stops the assistant and says so', async () => {
   const { bridge, own, sent } = setup()
   for (let i = 0; i <= BOT_DAILY_LIMIT; i++) { await bridge.receive(one(text('hola ' + i))); await bridge.idle() }

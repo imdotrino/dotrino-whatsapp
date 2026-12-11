@@ -20,7 +20,7 @@ const NOTE_CTX = { title: 'WhatsApp' }
 
 /**
  * @typedef {import('./webhook.js').Incoming} Incoming
- * @typedef {{ text?: string, file?: import('./cloud.js').File | null, chat: { id: string, title: string }, ctx?: { title: string } | null, mid?: string | null }} OwnOut
+ * @typedef {{ text?: string, file?: import('./cloud.js').File | null, chat?: { id: string, title: string } | null, ctx?: { title: string } | null, mid?: string | null }} OwnOut
  * @typedef {{ id: string, text: string, file: import('./cloud.js').File | null, re: string | null, chat: { id: string, title: string } | null }} OwnIn
  */
 
@@ -159,7 +159,7 @@ export function createBridge ({ state, cloud, assistant, sendOwn, log = console.
     /** Lo que escribe el dueño en el messenger. @param {OwnIn} m @returns {Promise<void>} */
     async fromOwner (m) {
       if (!m.chat) {
-        log('[whatsapp] a message outside any chat was ignored')
+        await sendOwn({ text: 'ℹ️ Este mensaje no le llegó a nadie. Para contestar a una persona, escribe en su chat (hace falta el messenger actualizado).', ctx: NOTE_CTX })
         return
       }
       const { id } = m.chat
