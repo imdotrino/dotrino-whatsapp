@@ -1,0 +1,35 @@
+{
+  "name": "@dotrino/whatsapp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lleva un número de WhatsApp Business al messenger de Dotrino: un chat por persona, con un asistente que contesta hasta que tú tomas la conversación.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "dotrino-whatsapp": "bin/cli.js"
+  },
+  "scripts": {
+    "start": "node bin/cli.js serve",
+    "test": "node --test test/*.test.mjs",
+    "type-check": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dotrino": {
+    "build": "npm ci && npm run type-check && npm test"
+  },
+  "dependencies": {
+    "@dotrino/ai": "0.1.2",
+    "@dotrino/env": "0.131.0",
+    "@dotrino/identity": "0.146.2",
+    "@dotrino/proxy-client": "0.68.1",
+    "@dotrino/remote-agent": "0.56.0",
+    "@dotrino/update": "0.18.0",
+    "@dotrino/vault": "0.131.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "typescript": "5.9.3"
+  }
+}
