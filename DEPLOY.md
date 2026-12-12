@@ -29,9 +29,13 @@ En la bóveda de la cuenta que recibe los chats:
 | `WHATSAPP_PHONE_NUMBER_ID` | el número que se atiende |
 | `DEEPSEEK_API_KEY` | la llave del asistente |
 
+Se guardan con `dotrino-env` desde proxy2, ya emparejado. Las dos de Meta, tecleadas sin verse:
+
 ```sh
-dotrino-vault secret import whatsapp      # pega las líneas CLAVE=valor
+ssh -t dotrino-proxy2 dotrino-whatsapp/scripts/set-meta-secrets.sh
 ```
+
+Las demás, con `dotrino-env import` o `dotrino-env set --ns whatsapp`.
 
 ## nginx
 
