@@ -1,6 +1,6 @@
 {
   "name": "@dotrino/whatsapp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Lleva un número de WhatsApp Business al messenger de Dotrino: un chat por persona, con un asistente que contesta hasta que tú tomas la conversación.",
   "license": "MIT",
@@ -23,7 +23,7 @@
     "@dotrino/ai": "0.1.2",
     "@dotrino/env": "0.131.0",
     "@dotrino/identity": "0.146.2",
-    "@dotrino/proxy-client": "0.68.1",
+    "@dotrino/proxy-client": "0.82.2",
     "@dotrino/remote-agent": "0.56.0",
     "@dotrino/update": "0.18.0",
     "@dotrino/vault": "0.131.0"
